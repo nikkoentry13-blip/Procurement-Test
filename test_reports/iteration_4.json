@@ -1,0 +1,74 @@
+{
+  "summary": "Completed comprehensive testing of Purchase Request system iteration 4 - all new features verified and working perfectly",
+  "backend_issues": {
+    "critical_bugs": [],
+    "flaky_endpoints": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "passed_tests": [
+    "Backend: GET /api/ root endpoint (200 OK)",
+    "Backend: GET /api/master-data returns all required fields including 'sku' in products",
+    "Backend: POST /api/purchase-invoices accepts price_include_vat and price_include_wht booleans",
+    "Backend: POST stores price_include_vat and price_include_wht correctly",
+    "Backend: POST with per-item VAT/WHT calculates totals correctly (Subtotal 496M, VAT 52.8M, WHT 800K, Total 548M)",
+    "Backend: All validation tests pass (missing dates, no line items, invalid qty, invalid VAT)",
+    "Backend: GET /api/purchase-invoices returns list of invoices",
+    "Frontend: Breadcrumb renamed to 'Purchase Request'",
+    "Frontend: Page title renamed to 'Create Purchase Request'",
+    "Frontend: Submit button renamed to 'Submit'",
+    "Frontend: Global 'Price Include VAT' checkbox exists and works",
+    "Frontend: Global 'Price Include WHT' checkbox exists and works",
+    "Frontend: Per-item VAT checkbox (include-vat-0) initial state: CHECKED with value '11'",
+    "Frontend: Per-item WHT checkbox (include-wht-0) initial state: UNCHECKED",
+    "Frontend: Per-item VAT checkbox (include-vat-1) initial state: UNCHECKED",
+    "Frontend: Per-item WHT checkbox (include-wht-1) initial state: CHECKED with value '5'",
+    "Frontend: Checking per-item VAT checkbox enables input and sets default value '11'",
+    "Frontend: Unchecking per-item VAT checkbox clears input and disables it",
+    "Frontend: Per-item checkbox changes update totals correctly",
+    "Frontend: Global VAT checkbox checks all row VAT checkboxes",
+    "Frontend: Global VAT checkbox unchecks all row VAT checkboxes",
+    "Frontend: Global WHT checkbox checks all row WHT checkboxes",
+    "Frontend: Global WHT checkbox unchecks all row WHT checkboxes",
+    "Frontend: Request Date field is a BUTTON (not input) with data-testid='request-date-input'",
+    "Frontend: Clicking Request Date opens calendar popover (react-day-picker)",
+    "Frontend: Clicking day in calendar updates date display to '10 Feb 2025'",
+    "Frontend: Calendar popover closes after selecting date",
+    "Frontend: Due date calendar works the same way",
+    "Frontend: Submit button triggers API call and shows success toast",
+    "Frontend: Success toast message: 'Purchase request PI-2026-0018 submitted successfully'",
+    "Frontend: Transaction number auto-generated and displayed (PI-2026-0018)",
+    "Frontend: Sidebar Packages icon navigates to /sku",
+    "Frontend: List SKU page breadcrumb reads 'Packages'",
+    "Frontend: List SKU page title reads 'List SKU'",
+    "Frontend: List SKU table displays 8 rows (SKU-0001 to SKU-0008)",
+    "Frontend: SKU count displays '8 SKU'",
+    "Frontend: Search 'copper' filters to 1 row (Copper Page Nib Bookends)",
+    "Frontend: Search 'SKU-0003' filters to 1 row (Golden Quill Pen Set)",
+    "Frontend: Empty state message shown for non-existent search",
+    "Frontend: Sidebar Invoices icon navigates back to home page",
+    "Frontend: Invoices icon shows active state on home page",
+    "Frontend: Packages icon shows active state on /sku page",
+    "Frontend: Cancel button resets form to initial state (row 0 VAT checked, row 1 WHT checked)",
+    "Frontend: Cancel button resets qty to initial value (100)",
+    "Frontend: Cancel button shows 'Form has been reset' toast",
+    "Frontend: Initial totals correct: Subtotal Rp 496.000.000, VAT Rp 52.800.000, WHT -Rp 800.000, Total Rp 548.000.000"
+  ],
+  "test_report_links": [
+    "/app/backend_test.py"
+  ],
+  "action_item_for_main_agent": "",
+  "updated_files": [
+    "/app/backend_test.py"
+  ],
+  "success_percentage": {
+    "backend": "100% (11/11 tests passed)",
+    "frontend": "100% (42/42 tests passed)",
+    "overall": "100% (53/53 tests passed)"
+  },
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_test_itself": false
+}

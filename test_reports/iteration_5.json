@@ -1,0 +1,61 @@
+{
+  "summary": "Completed focused regression testing after Amount formula update. All 12 backend tests and 15 frontend tests passed. Per-line Amount column formula verified: Amount = (Qty x Unit Price) + VAT - WHT based on per-item checkboxes. Summary totals remain unchanged and equal sum of line amounts.",
+  "backend_issues": {
+    "critical_bugs": [],
+    "flaky_endpoints": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "passed_tests": [
+    "Backend: GET /api/ root endpoint",
+    "Backend: GET /api/master-data with correct field names",
+    "Backend: POST /api/purchase-invoices with valid data",
+    "Backend: POST with price_include_vat=true and price_include_wht=true",
+    "Backend: POST with per-item VAT/WHT combinations",
+    "Backend: Line amount formula - qty=100 price=4800000 vat=11 wht=0 → amount=532800000",
+    "Backend: Line amount formula - qty=50 price=320000 vat=0 wht=5 → amount=15200000",
+    "Backend: Line amount formula - qty=10 price=100000 vat=11 wht=2 → amount=1090000",
+    "Backend: Invoice total equals sum of line amounts",
+    "Backend: All validation tests (missing dates, no line items, invalid qty, invalid VAT)",
+    "Backend: GET /api/purchase-invoices list",
+    "Frontend: Page loads successfully",
+    "Frontend: Initial row 0 amount = 532.800.000 (qty 100 x 4.800.000, VAT 11%)",
+    "Frontend: Initial row 1 amount = 15.200.000 (qty 50 x 320.000, WHT 5%)",
+    "Frontend: Initial summary - Subtotal Rp 496.000.000, Total VAT Rp 52.800.000, Total WHT -Rp 800.000, Total Rp 548.000.000",
+    "Frontend: Total equals sum of line amounts (532.800.000 + 15.200.000 = 548.000.000)",
+    "Frontend: Unchecking VAT on row 0 changes amount to 480.000.000 and Total VAT to 0",
+    "Frontend: Grand Total becomes 495.200.000 after unchecking VAT",
+    "Frontend: Re-checking VAT restores value to 11",
+    "Frontend: Checking WHT fills default value 2",
+    "Frontend: Row 0 amount with both VAT and WHT = 523.200.000 (480M + 52.8M - 9.6M)",
+    "Frontend: Changing qty from 100 to 50 recalculates amount to 261.600.000 instantly",
+    "Frontend: Changing unit price on row 1 to 500000 recalculates amount to 23.750.000 instantly",
+    "Frontend: Cancel button resets form to initial state",
+    "Frontend: Submit button generates transaction number (PI-2026-0027) and shows success toast",
+    "Frontend: Client Name dropdown works (PT Sinar Teknologi)",
+    "Frontend: Date picker opens react-day-picker popover",
+    "Frontend: Product dropdown auto-updates unit price (Copper Page Nib Bookends → 320.000)",
+    "Frontend: Search product shows results and adds new line (Marble Desk Organizer)",
+    "Frontend: Remove line item button works",
+    "Frontend: Global Price Include VAT checkbox toggles all line items",
+    "Frontend: No console errors or error messages on page"
+  ],
+  "test_report_links": [
+    "/app/backend_test.py",
+    "/app/test_reports/iteration_5.json"
+  ],
+  "success_percentage": {
+    "backend": "100% (12/12 tests passed)",
+    "frontend": "100% (15/15 tests passed)",
+    "overall": "100% (27/27 tests passed)"
+  },
+  "updated_files": [
+    "/app/backend_test.py"
+  ],
+  "action_item_for_main_agent": "",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_test_itself": false
+}
